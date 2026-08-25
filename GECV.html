@@ -1,0 +1,2422 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="GECV Interactive Periodic Table - Government Engineering College, Valsad">
+
+    <title>GECV - Interactive Periodic Table</title>
+
+    <style>
+
+        /* =====================================================
+           GLOBAL
+        ===================================================== */
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            min-height: 100vh;
+
+            font-family:
+                "Segoe UI",
+                Arial,
+                sans-serif;
+
+            color: #ffffff;
+
+            background:
+                radial-gradient(
+                    circle at 10% 20%,
+                    rgba(124, 77, 255, 0.20),
+                    transparent 30%
+                ),
+
+                radial-gradient(
+                    circle at 90% 10%,
+                    rgba(0, 229, 255, 0.15),
+                    transparent 30%
+                ),
+
+                radial-gradient(
+                    circle at 50% 100%,
+                    rgba(255, 64, 129, 0.10),
+                    transparent 35%
+                ),
+
+                #080b14;
+
+            padding: 20px;
+            overflow-x: auto;
+        }
+
+
+        /* =====================================================
+           HEADER
+        ===================================================== */
+
+        .site-header {
+
+            width: min(1200px, 100%);
+
+            margin: 0 auto 25px;
+
+            padding: 22px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            gap: 25px;
+
+            border-radius: 25px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    rgba(255,255,255,0.10),
+                    rgba(255,255,255,0.03)
+                );
+
+            border: 1px solid
+                rgba(255,255,255,0.14);
+
+            box-shadow:
+                0 20px 60px
+                rgba(0,0,0,0.40);
+
+            backdrop-filter: blur(20px);
+        }
+
+
+        /* =====================================================
+           LOGO
+        ===================================================== */
+
+        .logo-container {
+
+            flex-shrink: 0;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+        }
+
+
+        .college-logo {
+
+            width: 145px;
+            height: 145px;
+
+            object-fit: contain;
+
+            border-radius: 50%;
+
+            filter:
+                drop-shadow(
+                    0 0 15px
+                    rgba(124,77,255,0.55)
+                );
+
+            transition:
+                transform 0.4s ease,
+                filter 0.4s ease;
+        }
+
+
+        .college-logo:hover {
+
+            transform:
+                rotate(5deg)
+                scale(1.08);
+
+            filter:
+                drop-shadow(
+                    0 0 25px
+                    rgba(0,229,255,0.75)
+                );
+        }
+
+
+        /* =====================================================
+           HEADER TEXT
+        ===================================================== */
+
+        .header-text {
+            text-align: left;
+        }
+
+
+        .header-text h1 {
+
+            font-size:
+                clamp(30px, 5vw, 52px);
+
+            font-weight: 800;
+
+            line-height: 1.1;
+
+            letter-spacing: 1px;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #00e5ff,
+                    #7c4dff,
+                    #ff4081
+                );
+
+            -webkit-background-clip: text;
+
+            background-clip: text;
+
+            color: transparent;
+
+            margin-bottom: 10px;
+        }
+
+
+        .header-text p {
+
+            font-size: 19px;
+
+            font-weight: 600;
+
+            color: #ffffff;
+
+            margin-bottom: 5px;
+        }
+
+
+        .subtitle {
+
+            color: #aab3c5;
+
+            font-size: 15px;
+        }
+
+
+        /* =====================================================
+           INTRO
+        ===================================================== */
+
+        .intro {
+
+            text-align: center;
+
+            margin-bottom: 20px;
+        }
+
+
+        .intro h2 {
+
+            font-size: 25px;
+
+            margin-bottom: 8px;
+
+            color: #ffffff;
+        }
+
+
+        .intro p {
+
+            color: #9ca8bd;
+
+            font-size: 15px;
+        }
+
+
+        /* =====================================================
+           SEARCH
+        ===================================================== */
+
+        .search-container {
+
+            width: min(600px, 100%);
+
+            margin:
+                0 auto 20px;
+
+            position: relative;
+        }
+
+
+        .search-box {
+
+            width: 100%;
+
+            padding:
+                14px 20px 14px 48px;
+
+            border-radius: 30px;
+
+            border:
+                1px solid
+                rgba(255,255,255,0.15);
+
+            outline: none;
+
+            color: white;
+
+            background:
+                rgba(255,255,255,0.07);
+
+            backdrop-filter: blur(10px);
+
+            font-size: 16px;
+
+            transition:
+                border-color 0.3s,
+                box-shadow 0.3s;
+        }
+
+
+        .search-box:focus {
+
+            border-color: #00e5ff;
+
+            box-shadow:
+                0 0 20px
+                rgba(0,229,255,0.2);
+        }
+
+
+        .search-icon {
+
+            position: absolute;
+
+            left: 18px;
+
+            top: 50%;
+
+            transform:
+                translateY(-50%);
+
+            color: #00e5ff;
+
+            font-size: 20px;
+        }
+
+
+        /* =====================================================
+           INFO PANEL
+        ===================================================== */
+
+        .info-panel {
+
+            width: min(600px, 100%);
+
+            min-height: 125px;
+
+            margin:
+                0 auto 25px;
+
+            padding: 20px;
+
+            display: flex;
+
+            flex-direction: column;
+
+            justify-content: center;
+
+            align-items: center;
+
+            text-align: center;
+
+            border-radius: 20px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    rgba(0,229,255,0.08),
+                    rgba(124,77,255,0.10)
+                );
+
+            border:
+                1px solid
+                rgba(255,255,255,0.15);
+
+            box-shadow:
+                0 15px 40px
+                rgba(0,0,0,0.30);
+
+            transition:
+                transform 0.3s ease;
+        }
+
+
+        .info-panel:hover {
+
+            transform:
+                translateY(-3px);
+        }
+
+
+        .info-title {
+
+            font-size: 27px;
+
+            font-weight: 700;
+
+            color: #ffffff;
+
+            margin-bottom: 8px;
+        }
+
+
+        .info-sub {
+
+            color: #aab3c5;
+
+            font-size: 16px;
+        }
+
+
+        /* =====================================================
+           PERIODIC TABLE CONTAINER
+        ===================================================== */
+
+        .table-wrapper {
+
+            width: 100%;
+
+            overflow-x: auto;
+
+            padding-bottom: 20px;
+        }
+
+
+        .periodic-table {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(18, minmax(58px, 1fr));
+
+            grid-template-rows:
+                repeat(10, minmax(58px, 1fr));
+
+            gap: 5px;
+
+            width: min(1450px, 100%);
+
+            min-width: 1100px;
+
+            margin: 0 auto;
+
+            padding: 12px;
+        }
+
+
+        /* =====================================================
+           ELEMENT
+        ===================================================== */
+
+        .element {
+
+            position: relative;
+
+            min-width: 0;
+
+            aspect-ratio: 1 / 1;
+
+            padding: 5px;
+
+            display: flex;
+
+            flex-direction: column;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            border-radius: 8px;
+
+            cursor: pointer;
+
+            background:
+                rgba(255,255,255,0.045);
+
+            border:
+                1px solid
+                rgba(255,255,255,0.15);
+
+            backdrop-filter: blur(8px);
+
+            transition:
+                transform 0.22s ease,
+                background 0.22s ease,
+                box-shadow 0.22s ease,
+                border-color 0.22s ease;
+
+            z-index: 1;
+        }
+
+
+        .element:hover {
+
+            transform:
+                scale(1.35);
+
+            background:
+                rgba(255,255,255,0.14);
+
+            box-shadow:
+                0 10px 30px
+                rgba(0,0,0,0.70);
+
+            z-index: 100;
+        }
+
+
+        .element.selected {
+
+            transform:
+                scale(1.18);
+
+            background:
+                rgba(0,229,255,0.15);
+
+            box-shadow:
+                0 0 25px
+                rgba(0,229,255,0.45);
+
+            border-color:
+                #00e5ff;
+
+            z-index: 90;
+        }
+
+
+        /* =====================================================
+           ELEMENT TEXT
+        ===================================================== */
+
+        .atomic-number {
+
+            align-self: flex-start;
+
+            font-size: 10px;
+
+            color: #c4cbd8;
+
+            font-weight: 500;
+        }
+
+
+        .symbol {
+
+            font-size: 18px;
+
+            font-weight: 800;
+
+            line-height: 1;
+
+            margin-top: auto;
+
+            margin-bottom: auto;
+        }
+
+
+        .element-name {
+
+            font-size: 7px;
+
+            color: #b9c1d0;
+
+            text-align: center;
+
+            white-space: nowrap;
+
+            overflow: hidden;
+
+            max-width: 100%;
+        }
+
+
+        /* =====================================================
+           CATEGORY COLORS
+        ===================================================== */
+
+        .reactive-nonmetal {
+
+            border-color: #4caf50;
+
+            color: #81c784;
+        }
+
+
+        .noble-gas {
+
+            border-color: #9c27b0;
+
+            color: #ce93d8;
+        }
+
+
+        .alkali-metal {
+
+            border-color: #f44336;
+
+            color: #ef9a9a;
+        }
+
+
+        .alkaline-earth {
+
+            border-color: #ff9800;
+
+            color: #ffcc80;
+        }
+
+
+        .metalloid {
+
+            border-color: #00bcd4;
+
+            color: #80deea;
+        }
+
+
+        .post-transition {
+
+            border-color: #90a4ae;
+
+            color: #cfd8dc;
+        }
+
+
+        .transition-metal {
+
+            border-color: #ffeb3b;
+
+            color: #fff59d;
+        }
+
+
+        .lanthanide {
+
+            border-color: #e91e63;
+
+            color: #f48fb1;
+        }
+
+
+        .actinide {
+
+            border-color: #ff5722;
+
+            color: #ffab91;
+        }
+
+
+        .unknown {
+
+            border-color: #757575;
+
+            color: #eeeeee;
+        }
+
+
+        /* =====================================================
+           CATEGORY LEGEND
+        ===================================================== */
+
+        .legend {
+
+            width: min(1100px, 100%);
+
+            margin:
+                20px auto 30px;
+
+            padding: 18px;
+
+            display: flex;
+
+            flex-wrap: wrap;
+
+            justify-content: center;
+
+            gap: 10px;
+        }
+
+
+        .legend-item {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 7px;
+
+            padding:
+                8px 12px;
+
+            border-radius: 20px;
+
+            background:
+                rgba(255,255,255,0.05);
+
+            color: #c5ccda;
+
+            font-size: 12px;
+        }
+
+
+        .legend-color {
+
+            width: 12px;
+
+            height: 12px;
+
+            border-radius: 50%;
+        }
+
+
+        /* =====================================================
+           FOOTER
+        ===================================================== */
+
+        footer {
+
+            text-align: center;
+
+            margin-top: 20px;
+
+            padding: 20px;
+
+            color: #7f8ba0;
+
+            font-size: 13px;
+
+            border-top:
+                1px solid
+                rgba(255,255,255,0.08);
+        }
+
+
+        footer strong {
+
+            color: #00e5ff;
+        }
+
+
+        /* =====================================================
+           EMPTY SEARCH
+        ===================================================== */
+
+        .no-results {
+
+            grid-column: 1 / -1;
+
+            grid-row: 4 / 7;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            color: #8d98ab;
+
+            font-size: 18px;
+        }
+
+
+        /* =====================================================
+           MOBILE
+        ===================================================== */
+
+        @media (max-width: 800px) {
+
+            body {
+                padding: 10px;
+            }
+
+
+            .site-header {
+
+                flex-direction: column;
+
+                text-align: center;
+
+                gap: 12px;
+
+                padding: 20px 15px;
+            }
+
+
+            .college-logo {
+
+                width: 110px;
+                height: 110px;
+            }
+
+
+            .header-text {
+
+                text-align: center;
+            }
+
+
+            .header-text h1 {
+
+                font-size: 30px;
+            }
+
+
+            .header-text p {
+
+                font-size: 15px;
+            }
+
+
+            .subtitle {
+
+                font-size: 13px;
+            }
+
+
+            .intro h2 {
+
+                font-size: 21px;
+            }
+
+
+            .periodic-table {
+
+                gap: 3px;
+
+                padding: 8px;
+            }
+
+
+            .symbol {
+
+                font-size: 14px;
+            }
+
+
+            .atomic-number {
+
+                font-size: 8px;
+            }
+
+
+            .element-name {
+
+                display: none;
+            }
+
+
+            .element:hover {
+
+                transform:
+                    scale(1.18);
+            }
+
+
+            .info-title {
+
+                font-size: 22px;
+            }
+
+
+            .info-sub {
+
+                font-size: 13px;
+            }
+        }
+
+
+        @media (max-width: 500px) {
+
+            .header-text h1 {
+
+                font-size: 25px;
+            }
+
+
+            .college-logo {
+
+                width: 90px;
+                height: 90px;
+            }
+
+
+            .periodic-table {
+
+                min-width: 900px;
+            }
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+
+    <!-- =====================================================
+         HEADER
+    ====================================================== -->
+
+    <header class="site-header">
+
+        <div class="logo-container">
+
+            <!--
+                IMPORTANT:
+                Save your GECV logo as "logo.png"
+                in the same folder as this HTML file.
+            -->
+
+            <img
+                src="logo.png"
+                alt="Government Engineering College Valsad Logo"
+                class="college-logo"
+            >
+
+        </div>
+
+
+        <div class="header-text">
+
+            <h1>
+                ⚛ GECV Interactive Periodic Table
+            </h1>
+
+            <p>
+                Government Engineering College, Valsad
+            </p>
+
+            <span class="subtitle">
+                Explore all 118 chemical elements
+            </span>
+
+        </div>
+
+    </header>
+
+
+    <!-- =====================================================
+         INTRO
+    ====================================================== -->
+
+    <section class="intro">
+
+        <h2>
+            Complete Periodic Table
+        </h2>
+
+        <p>
+            Click on any element to view its information.
+        </p>
+
+    </section>
+
+
+    <!-- =====================================================
+         SEARCH
+    ====================================================== -->
+
+    <div class="search-container">
+
+        <span class="search-icon">
+            🔍
+        </span>
+
+        <input
+            type="text"
+            id="searchBox"
+            class="search-box"
+            placeholder="Search by element name, symbol or atomic number..."
+            autocomplete="off"
+        >
+
+    </div>
+
+
+    <!-- =====================================================
+         INFORMATION PANEL
+    ====================================================== -->
+
+    <div
+        class="info-panel"
+        id="infoPanel"
+    >
+
+        <div
+            class="info-title"
+            id="infoName"
+        >
+            Select an Element
+        </div>
+
+
+        <div
+            class="info-sub"
+            id="infoDetails"
+        >
+            Click any element to see its profile.
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         PERIODIC TABLE
+    ====================================================== -->
+
+    <div class="table-wrapper">
+
+        <div
+            class="periodic-table"
+            id="periodicTable"
+        ></div>
+
+    </div>
+
+
+    <!-- =====================================================
+         LEGEND
+    ====================================================== -->
+
+    <div class="legend">
+
+        <div class="legend-item">
+            <span
+                class="legend-color"
+                style="background:#4caf50">
+            </span>
+            Reactive Nonmetal
+        </div>
+
+
+        <div class="legend-item">
+            <span
+                class="legend-color"
+                style="background:#9c27b0">
+            </span>
+            Noble Gas
+        </div>
+
+
+        <div class="legend-item">
+            <span
+                class="legend-color"
+                style="background:#f44336">
+            </span>
+            Alkali Metal
+        </div>
+
+
+        <div class="legend-item">
+            <span
+                class="legend-color"
+                style="background:#ff9800">
+            </span>
+            Alkaline Earth
+        </div>
+
+
+        <div class="legend-item">
+            <span
+                class="legend-color"
+                style="background:#00bcd4">
+            </span>
+            Metalloid
+        </div>
+
+
+        <div class="legend-item">
+            <span
+                class="legend-color"
+                style="background:#90a4ae">
+            </span>
+            Post-transition Metal
+        </div>
+
+
+        <div class="legend-item">
+            <span
+                class="legend-color"
+                style="background:#ffeb3b">
+            </span>
+            Transition Metal
+        </div>
+
+
+        <div class="legend-item">
+            <span
+                class="legend-color"
+                style="background:#e91e63">
+            </span>
+            Lanthanide
+        </div>
+
+
+        <div class="legend-item">
+            <span
+                class="legend-color"
+                style="background:#ff5722">
+            </span>
+            Actinide
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         FOOTER
+    ====================================================== -->
+
+    <footer>
+
+        <p>
+            ⚛ <strong>GECV</strong> Interactive Periodic Table
+        </p>
+
+        <p>
+            Government Engineering College, Valsad
+            • ESTD. 2004
+        </p>
+
+    </footer>
+
+
+    <!-- =====================================================
+         JAVASCRIPT
+    ====================================================== -->
+
+    <script>
+
+        const elementsData = [
+
+            /* PERIOD 1 */
+
+            {
+                num: 1,
+                sym: "H",
+                name: "Hydrogen",
+                cat: "reactive-nonmetal",
+                col: 1,
+                row: 1
+            },
+
+            {
+                num: 2,
+                sym: "He",
+                name: "Helium",
+                cat: "noble-gas",
+                col: 18,
+                row: 1
+            },
+
+
+            /* PERIOD 2 */
+
+            {
+                num: 3,
+                sym: "Li",
+                name: "Lithium",
+                cat: "alkali-metal",
+                col: 1,
+                row: 2
+            },
+
+            {
+                num: 4,
+                sym: "Be",
+                name: "Beryllium",
+                cat: "alkaline-earth",
+                col: 2,
+                row: 2
+            },
+
+            {
+                num: 5,
+                sym: "B",
+                name: "Boron",
+                cat: "metalloid",
+                col: 13,
+                row: 2
+            },
+
+            {
+                num: 6,
+                sym: "C",
+                name: "Carbon",
+                cat: "reactive-nonmetal",
+                col: 14,
+                row: 2
+            },
+
+            {
+                num: 7,
+                sym: "N",
+                name: "Nitrogen",
+                cat: "reactive-nonmetal",
+                col: 15,
+                row: 2
+            },
+
+            {
+                num: 8,
+                sym: "O",
+                name: "Oxygen",
+                cat: "reactive-nonmetal",
+                col: 16,
+                row: 2
+            },
+
+            {
+                num: 9,
+                sym: "F",
+                name: "Fluorine",
+                cat: "reactive-nonmetal",
+                col: 17,
+                row: 2
+            },
+
+            {
+                num: 10,
+                sym: "Ne",
+                name: "Neon",
+                cat: "noble-gas",
+                col: 18,
+                row: 2
+            },
+
+
+            /* PERIOD 3 */
+
+            {
+                num: 11,
+                sym: "Na",
+                name: "Sodium",
+                cat: "alkali-metal",
+                col: 1,
+                row: 3
+            },
+
+            {
+                num: 12,
+                sym: "Mg",
+                name: "Magnesium",
+                cat: "alkaline-earth",
+                col: 2,
+                row: 3
+            },
+
+            {
+                num: 13,
+                sym: "Al",
+                name: "Aluminum",
+                cat: "post-transition",
+                col: 13,
+                row: 3
+            },
+
+            {
+                num: 14,
+                sym: "Si",
+                name: "Silicon",
+                cat: "metalloid",
+                col: 14,
+                row: 3
+            },
+
+            {
+                num: 15,
+                sym: "P",
+                name: "Phosphorus",
+                cat: "reactive-nonmetal",
+                col: 15,
+                row: 3
+            },
+
+            {
+                num: 16,
+                sym: "S",
+                name: "Sulfur",
+                cat: "reactive-nonmetal",
+                col: 16,
+                row: 3
+            },
+
+            {
+                num: 17,
+                sym: "Cl",
+                name: "Chlorine",
+                cat: "reactive-nonmetal",
+                col: 17,
+                row: 3
+            },
+
+            {
+                num: 18,
+                sym: "Ar",
+                name: "Argon",
+                cat: "noble-gas",
+                col: 18,
+                row: 3
+            },
+
+
+            /* PERIOD 4 */
+
+            {
+                num: 19,
+                sym: "K",
+                name: "Potassium",
+                cat: "alkali-metal",
+                col: 1,
+                row: 4
+            },
+
+            {
+                num: 20,
+                sym: "Ca",
+                name: "Calcium",
+                cat: "alkaline-earth",
+                col: 2,
+                row: 4
+            },
+
+            {
+                num: 21,
+                sym: "Sc",
+                name: "Scandium",
+                cat: "transition-metal",
+                col: 3,
+                row: 4
+            },
+
+            {
+                num: 22,
+                sym: "Ti",
+                name: "Titanium",
+                cat: "transition-metal",
+                col: 4,
+                row: 4
+            },
+
+            {
+                num: 23,
+                sym: "V",
+                name: "Vanadium",
+                cat: "transition-metal",
+                col: 5,
+                row: 4
+            },
+
+            {
+                num: 24,
+                sym: "Cr",
+                name: "Chromium",
+                cat: "transition-metal",
+                col: 6,
+                row: 4
+            },
+
+            {
+                num: 25,
+                sym: "Mn",
+                name: "Manganese",
+                cat: "transition-metal",
+                col: 7,
+                row: 4
+            },
+
+            {
+                num: 26,
+                sym: "Fe",
+                name: "Iron",
+                cat: "transition-metal",
+                col: 8,
+                row: 4
+            },
+
+            {
+                num: 27,
+                sym: "Co",
+                name: "Cobalt",
+                cat: "transition-metal",
+                col: 9,
+                row: 4
+            },
+
+            {
+                num: 28,
+                sym: "Ni",
+                name: "Nickel",
+                cat: "transition-metal",
+                col: 10,
+                row: 4
+            },
+
+            {
+                num: 29,
+                sym: "Cu",
+                name: "Copper",
+                cat: "transition-metal",
+                col: 11,
+                row: 4
+            },
+
+            {
+                num: 30,
+                sym: "Zn",
+                name: "Zinc",
+                cat: "transition-metal",
+                col: 12,
+                row: 4
+            },
+
+            {
+                num: 31,
+                sym: "Ga",
+                name: "Gallium",
+                cat: "post-transition",
+                col: 13,
+                row: 4
+            },
+
+            {
+                num: 32,
+                sym: "Ge",
+                name: "Germanium",
+                cat: "metalloid",
+                col: 14,
+                row: 4
+            },
+
+            {
+                num: 33,
+                sym: "As",
+                name: "Arsenic",
+                cat: "metalloid",
+                col: 15,
+                row: 4
+            },
+
+            {
+                num: 34,
+                sym: "Se",
+                name: "Selenium",
+                cat: "reactive-nonmetal",
+                col: 16,
+                row: 4
+            },
+
+            {
+                num: 35,
+                sym: "Br",
+                name: "Bromine",
+                cat: "reactive-nonmetal",
+                col: 17,
+                row: 4
+            },
+
+            {
+                num: 36,
+                sym: "Kr",
+                name: "Krypton",
+                cat: "noble-gas",
+                col: 18,
+                row: 4
+            },
+
+
+            /* PERIOD 5 */
+
+            {
+                num: 37,
+                sym: "Rb",
+                name: "Rubidium",
+                cat: "alkali-metal",
+                col: 1,
+                row: 5
+            },
+
+            {
+                num: 38,
+                sym: "Sr",
+                name: "Strontium",
+                cat: "alkaline-earth",
+                col: 2,
+                row: 5
+            },
+
+            {
+                num: 39,
+                sym: "Y",
+                name: "Yttrium",
+                cat: "transition-metal",
+                col: 3,
+                row: 5
+            },
+
+            {
+                num: 40,
+                sym: "Zr",
+                name: "Zirconium",
+                cat: "transition-metal",
+                col: 4,
+                row: 5
+            },
+
+            {
+                num: 41,
+                sym: "Nb",
+                name: "Niobium",
+                cat: "transition-metal",
+                col: 5,
+                row: 5
+            },
+
+            {
+                num: 42,
+                sym: "Mo",
+                name: "Molybdenum",
+                cat: "transition-metal",
+                col: 6,
+                row: 5
+            },
+
+            {
+                num: 43,
+                sym: "Tc",
+                name: "Technetium",
+                cat: "transition-metal",
+                col: 7,
+                row: 5
+            },
+
+            {
+                num: 44,
+                sym: "Ru",
+                name: "Ruthenium",
+                cat: "transition-metal",
+                col: 8,
+                row: 5
+            },
+
+            {
+                num: 45,
+                sym: "Rh",
+                name: "Rhodium",
+                cat: "transition-metal",
+                col: 9,
+                row: 5
+            },
+
+            {
+                num: 46,
+                sym: "Pd",
+                name: "Palladium",
+                cat: "transition-metal",
+                col: 10,
+                row: 5
+            },
+
+            {
+                num: 47,
+                sym: "Ag",
+                name: "Silver",
+                cat: "transition-metal",
+                col: 11,
+                row: 5
+            },
+
+            {
+                num: 48,
+                sym: "Cd",
+                name: "Cadmium",
+                cat: "transition-metal",
+                col: 12,
+                row: 5
+            },
+
+            {
+                num: 49,
+                sym: "In",
+                name: "Indium",
+                cat: "post-transition",
+                col: 13,
+                row: 5
+            },
+
+            {
+                num: 50,
+                sym: "Sn",
+                name: "Tin",
+                cat: "post-transition",
+                col: 14,
+                row: 5
+            },
+
+            {
+                num: 51,
+                sym: "Sb",
+                name: "Antimony",
+                cat: "metalloid",
+                col: 15,
+                row: 5
+            },
+
+            {
+                num: 52,
+                sym: "Te",
+                name: "Tellurium",
+                cat: "metalloid",
+                col: 16,
+                row: 5
+            },
+
+            {
+                num: 53,
+                sym: "I",
+                name: "Iodine",
+                cat: "reactive-nonmetal",
+                col: 17,
+                row: 5
+            },
+
+            {
+                num: 54,
+                sym: "Xe",
+                name: "Xenon",
+                cat: "noble-gas",
+                col: 18,
+                row: 5
+            },
+
+
+            /* PERIOD 6 */
+
+            {
+                num: 55,
+                sym: "Cs",
+                name: "Cesium",
+                cat: "alkali-metal",
+                col: 1,
+                row: 6
+            },
+
+            {
+                num: 56,
+                sym: "Ba",
+                name: "Barium",
+                cat: "alkaline-earth",
+                col: 2,
+                row: 6
+            },
+
+            {
+                num: 57,
+                sym: "La",
+                name: "Lanthanum",
+                cat: "lanthanide",
+                col: 3,
+                row: 9
+            },
+
+            {
+                num: 58,
+                sym: "Ce",
+                name: "Cerium",
+                cat: "lanthanide",
+                col: 4,
+                row: 9
+            },
+
+            {
+                num: 59,
+                sym: "Pr",
+                name: "Praseodymium",
+                cat: "lanthanide",
+                col: 5,
+                row: 9
+            },
+
+            {
+                num: 60,
+                sym: "Nd",
+                name: "Neodymium",
+                cat: "lanthanide",
+                col: 6,
+                row: 9
+            },
+
+            {
+                num: 61,
+                sym: "Pm",
+                name: "Promethium",
+                cat: "lanthanide",
+                col: 7,
+                row: 9
+            },
+
+            {
+                num: 62,
+                sym: "Sm",
+                name: "Samarium",
+                cat: "lanthanide",
+                col: 8,
+                row: 9
+            },
+
+            {
+                num: 63,
+                sym: "Eu",
+                name: "Europium",
+                cat: "lanthanide",
+                col: 9,
+                row: 9
+            },
+
+            {
+                num: 64,
+                sym: "Gd",
+                name: "Gadolinium",
+                cat: "lanthanide",
+                col: 10,
+                row: 9
+            },
+
+            {
+                num: 65,
+                sym: "Tb",
+                name: "Terbium",
+                cat: "lanthanide",
+                col: 11,
+                row: 9
+            },
+
+            {
+                num: 66,
+                sym: "Dy",
+                name: "Dysprosium",
+                cat: "lanthanide",
+                col: 12,
+                row: 9
+            },
+
+            {
+                num: 67,
+                sym: "Ho",
+                name: "Holmium",
+                cat: "lanthanide",
+                col: 13,
+                row: 9
+            },
+
+            {
+                num: 68,
+                sym: "Er",
+                name: "Erbium",
+                cat: "lanthanide",
+                col: 14,
+                row: 9
+            },
+
+            {
+                num: 69,
+                sym: "Tm",
+                name: "Thulium",
+                cat: "lanthanide",
+                col: 15,
+                row: 9
+            },
+
+            {
+                num: 70,
+                sym: "Yb",
+                name: "Ytterbium",
+                cat: "lanthanide",
+                col: 16,
+                row: 9
+            },
+
+            {
+                num: 71,
+                sym: "Lu",
+                name: "Lutetium",
+                cat: "lanthanide",
+                col: 17,
+                row: 9
+            },
+
+            {
+                num: 72,
+                sym: "Hf",
+                name: "Hafnium",
+                cat: "transition-metal",
+                col: 4,
+                row: 6
+            },
+
+            {
+                num: 73,
+                sym: "Ta",
+                name: "Tantalum",
+                cat: "transition-metal",
+                col: 5,
+                row: 6
+            },
+
+            {
+                num: 74,
+                sym: "W",
+                name: "Tungsten",
+                cat: "transition-metal",
+                col: 6,
+                row: 6
+            },
+
+            {
+                num: 75,
+                sym: "Re",
+                name: "Rhenium",
+                cat: "transition-metal",
+                col: 7,
+                row: 6
+            },
+
+            {
+                num: 76,
+                sym: "Os",
+                name: "Osmium",
+                cat: "transition-metal",
+                col: 8,
+                row: 6
+            },
+
+            {
+                num: 77,
+                sym: "Ir",
+                name: "Iridium",
+                cat: "transition-metal",
+                col: 9,
+                row: 6
+            },
+
+            {
+                num: 78,
+                sym: "Pt",
+                name: "Platinum",
+                cat: "transition-metal",
+                col: 10,
+                row: 6
+            },
+
+            {
+                num: 79,
+                sym: "Au",
+                name: "Gold",
+                cat: "transition-metal",
+                col: 11,
+                row: 6
+            },
+
+            {
+                num: 80,
+                sym: "Hg",
+                name: "Mercury",
+                cat: "transition-metal",
+                col: 12,
+                row: 6
+            },
+
+            {
+                num: 81,
+                sym: "Tl",
+                name: "Thallium",
+                cat: "post-transition",
+                col: 13,
+                row: 6
+            },
+
+            {
+                num: 82,
+                sym: "Pb",
+                name: "Lead",
+                cat: "post-transition",
+                col: 14,
+                row: 6
+            },
+
+            {
+                num: 83,
+                sym: "Bi",
+                name: "Bismuth",
+                cat: "post-transition",
+                col: 15,
+                row: 6
+            },
+
+            {
+                num: 84,
+                sym: "Po",
+                name: "Polonium",
+                cat: "post-transition",
+                col: 16,
+                row: 6
+            },
+
+            {
+                num: 85,
+                sym: "At",
+                name: "Astatine",
+                cat: "metalloid",
+                col: 17,
+                row: 6
+            },
+
+            {
+                num: 86,
+                sym: "Rn",
+                name: "Radon",
+                cat: "noble-gas",
+                col: 18,
+                row: 6
+            },
+
+
+            /* PERIOD 7 */
+
+            {
+                num: 87,
+                sym: "Fr",
+                name: "Francium",
+                cat: "alkali-metal",
+                col: 1,
+                row: 7
+            },
+
+            {
+                num: 88,
+                sym: "Ra",
+                name: "Radium",
+                cat: "alkaline-earth",
+                col: 2,
+                row: 7
+            },
+
+            {
+                num: 89,
+                sym: "Ac",
+                name: "Actinium",
+                cat: "actinide",
+                col: 3,
+                row: 10
+            },
+
+            {
+                num: 90,
+                sym: "Th",
+                name: "Thorium",
+                cat: "actinide",
+                col: 4,
+                row: 10
+            },
+
+            {
+                num: 91,
+                sym: "Pa",
+                name: "Protactinium",
+                cat: "actinide",
+                col: 5,
+                row: 10
+            },
+
+            {
+                num: 92,
+                sym: "U",
+                name: "Uranium",
+                cat: "actinide",
+                col: 6,
+                row: 10
+            },
+
+            {
+                num: 93,
+                sym: "Np",
+                name: "Neptunium",
+                cat: "actinide",
+                col: 7,
+                row: 10
+            },
+
+            {
+                num: 94,
+                sym: "Pu",
+                name: "Plutonium",
+                cat: "actinide",
+                col: 8,
+                row: 10
+            },
+
+            {
+                num: 95,
+                sym: "Am",
+                name: "Americium",
+                cat: "actinide",
+                col: 9,
+                row: 10
+            },
+
+            {
+                num: 96,
+                sym: "Cm",
+                name: "Curium",
+                cat: "actinide",
+                col: 10,
+                row: 10
+            },
+
+            {
+                num: 97,
+                sym: "Bk",
+                name: "Berkelium",
+                cat: "actinide",
+                col: 11,
+                row: 10
+            },
+
+            {
+                num: 98,
+                sym: "Cf",
+                name: "Californium",
+                cat: "actinide",
+                col: 12,
+                row: 10
+            },
+
+            {
+                num: 99,
+                sym: "Es",
+                name: "Einsteinium",
+                cat: "actinide",
+                col: 13,
+                row: 10
+            },
+
+            {
+                num: 100,
+                sym: "Fm",
+                name: "Fermium",
+                cat: "actinide",
+                col: 14,
+                row: 10
+            },
+
+            {
+                num: 101,
+                sym: "Md",
+                name: "Mendelevium",
+                cat: "actinide",
+                col: 15,
+                row: 10
+            },
+
+            {
+                num: 102,
+                sym: "No",
+                name: "Nobelium",
+                cat: "actinide",
+                col: 16,
+                row: 10
+            },
+
+            {
+                num: 103,
+                sym: "Lr",
+                name: "Lawrencium",
+                cat: "actinide",
+                col: 17,
+                row: 10
+            },
+
+            {
+                num: 104,
+                sym: "Rf",
+                name: "Rutherfordium",
+                cat: "transition-metal",
+                col: 4,
+                row: 7
+            },
+
+            {
+                num: 105,
+                sym: "Db",
+                name: "Dubnium",
+                cat: "transition-metal",
+                col: 5,
+                row: 7
+            },
+
+            {
+                num: 106,
+                sym: "Sg",
+                name: "Seaborgium",
+                cat: "transition-metal",
+                col: 6,
+                row: 7
+            },
+
+            {
+                num: 107,
+                sym: "Bh",
+                name: "Bohrium",
+                cat: "transition-metal",
+                col: 7,
+                row: 7
+            },
+
+            {
+                num: 108,
+                sym: "Hs",
+                name: "Hassium",
+                cat: "transition-metal",
+                col: 8,
+                row: 7
+            },
+
+            {
+                num: 109,
+                sym: "Mt",
+                name: "Meitnerium",
+                cat: "unknown",
+                col: 9,
+                row: 7
+            },
+
+            {
+                num: 110,
+                sym: "Ds",
+                name: "Darmstadtium",
+                cat: "unknown",
+                col: 10,
+                row: 7
+            },
+
+            {
+                num: 111,
+                sym: "Rg",
+                name: "Roentgenium",
+                cat: "unknown",
+                col: 11,
+                row: 7
+            },
+
+            {
+                num: 112,
+                sym: "Cn",
+                name: "Copernicium",
+                cat: "transition-metal",
+                col: 12,
+                row: 7
+            },
+
+            {
+                num: 113,
+                sym: "Nh",
+                name: "Nihonium",
+                cat: "unknown",
+                col: 13,
+                row: 7
+            },
+
+            {
+                num: 114,
+                sym: "Fl",
+                name: "Flerovium",
+                cat: "unknown",
+                col: 14,
+                row: 7
+            },
+
+            {
+                num: 115,
+                sym: "Mc",
+                name: "Moscovium",
+                cat: "unknown",
+                col: 15,
+                row: 7
+            },
+
+            {
+                num: 116,
+                sym: "Lv",
+                name: "Livermorium",
+                cat: "unknown",
+                col: 16,
+                row: 7
+            },
+
+            {
+                num: 117,
+                sym: "Ts",
+                name: "Tennessine",
+                cat: "unknown",
+                col: 17,
+                row: 7
+            },
+
+            {
+                num: 118,
+                sym: "Og",
+                name: "Oganesson",
+                cat: "unknown",
+                col: 18,
+                row: 7
+            }
+
+        ];
+
+
+        /* =====================================================
+           CREATE PERIODIC TABLE
+        ====================================================== */
+
+        const periodicTable =
+            document.getElementById(
+                "periodicTable"
+            );
+
+
+        function createElements(data) {
+
+            periodicTable.innerHTML = "";
+
+
+            if (data.length === 0) {
+
+                const noResults =
+                    document.createElement("div");
+
+                noResults.className =
+                    "no-results";
+
+                noResults.textContent =
+                    "No element found.";
+
+                periodicTable.appendChild(
+                    noResults
+                );
+
+                return;
+            }
+
+
+            data.forEach(element => {
+
+                const elementBox =
+                    document.createElement("div");
+
+
+                elementBox.className =
+                    `element ${element.cat}`;
+
+
+                elementBox.style.gridColumn =
+                    element.col;
+
+
+                elementBox.style.gridRow =
+                    element.row;
+
+
+                elementBox.innerHTML = `
+
+                    <span class="atomic-number">
+                        ${element.num}
+                    </span>
+
+                    <span class="symbol">
+                        ${element.sym}
+                    </span>
+
+                    <span class="element-name">
+                        ${element.name}
+                    </span>
+
+                `;
+
+
+                elementBox.addEventListener(
+                    "click",
+                    () => {
+
+                        document
+                            .querySelectorAll(
+                                ".element"
+                            )
+                            .forEach(el => {
+
+                                el.classList.remove(
+                                    "selected"
+                                );
+
+                            });
+
+
+                        elementBox.classList.add(
+                            "selected"
+                        );
+
+
+                        document
+                            .getElementById(
+                                "infoName"
+                            )
+                            .textContent =
+                            `${element.name} (${element.sym})`;
+
+
+                        document
+                            .getElementById(
+                                "infoDetails"
+                            )
+                            .textContent =
+                            `Atomic Number: ${element.num}  |  Category: ${formatCategory(element.cat)}`;
+
+
+                        document
+                            .getElementById(
+                                "infoPanel"
+                            )
+                            .scrollIntoView({
+                                behavior: "smooth",
+                                block: "center"
+                            });
+
+                    }
+                );
+
+
+                periodicTable.appendChild(
+                    elementBox
+                );
+
+            });
+
+        }
+
+
+        /* =====================================================
+           FORMAT CATEGORY
+        ====================================================== */
+
+        function formatCategory(category) {
+
+            return category
+                .split("-")
+                .map(word =>
+                    word.charAt(0).toUpperCase()
+                    + word.slice(1)
+                )
+                .join(" ");
+
+        }
+
+
+        /* =====================================================
+           SEARCH
+        ====================================================== */
+
+        const searchBox =
+            document.getElementById(
+                "searchBox"
+            );
+
+
+        searchBox.addEventListener(
+            "input",
+            function () {
+
+                const query =
+                    this.value
+                        .trim()
+                        .toLowerCase();
+
+
+                if (query === "") {
+
+                    createElements(
+                        elementsData
+                    );
+
+                    return;
+                }
+
+
+                const filtered =
+                    elementsData.filter(
+                        element => {
+
+                            return (
+
+                                element.name
+                                    .toLowerCase()
+                                    .includes(query)
+
+                                ||
+
+                                element.sym
+                                    .toLowerCase()
+                                    .includes(query)
+
+                                ||
+
+                                String(
+                                    element.num
+                                )
+                                .includes(query)
+
+                            );
+
+                        }
+                    );
+
+
+                createElements(filtered);
+
+            }
+        );
+
+
+        /* =====================================================
+           INITIALIZE
+        ====================================================== */
+
+        createElements(
+            elementsData
+        );
+
+    </script>
+
+
+</body>
+
+</html>
